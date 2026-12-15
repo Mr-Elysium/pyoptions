@@ -52,7 +52,7 @@ def binomial_tree_price(option, K=None, S=None, T=None, sigma=None, r=None, div=
     R = np.exp((r - div) * dt)
     up = (R - d) / (u - d)  # Probability of up move
     dp = 1 - up
-    df = np.exp(-(r - div) * dt)
+    df = np.exp(-r * dt)  # Dividends affect stock growth, not cash discounting.
 
     # Initialize terminal price nodes
     STs = [np.array([S])]
